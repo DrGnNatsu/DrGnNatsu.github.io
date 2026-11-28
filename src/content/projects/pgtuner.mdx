@@ -2,10 +2,10 @@
 title: 'PGTuner — PostgreSQL Configuration Tuner'
 description: 'A web-based PostgreSQL configuration tuning tool that analyzes workload patterns and recommends optimal postgresql.conf settings.'
 status: 'completed'
-featured: true
+featured: false
 category: 'data'
-tags: ['PostgreSQL', 'Database', 'Performance', 'Tuning', 'TypeScript']
-tech: ['TypeScript', 'Astro', 'PostgreSQL', 'Tailwind CSS']
+tags: ['PostgreSQL', 'Database', 'Performance', 'Tailwind CSS', 'Jinja']
+tech: ['HTML', 'Tailwind CSS', 'CSS', 'Jinja', 'PostgreSQL']
 liveUrl: 'https://ichirutake.github.io/pgtuner/'
 repoUrl: 'https://github.com/IchiruTake/pgtuner'
 image: '/pgtuner.png'
@@ -19,16 +19,16 @@ PostgreSQL ships with conservative default configuration values designed to boot
 
 ## Solution
 
-PGTuner is a client-side web tool that analyzes hardware specs and workload characteristics (total RAM, CPU cores, storage medium, connection count, and workload profile such as OLTP, OLAP, or mixed) to compute an optimized `postgresql.conf` tailored to your environment.
+PGTuner is a web-based tool that analyzes hardware specs and workload characteristics (total RAM, CPU cores, storage medium, connection count, and workload profile such as OLTP, OLAP, or mixed) to compute an optimized `postgresql.conf` tailored to your environment.
 
 ## Architecture
 
-- **Frontend:** Astro + TypeScript + Tailwind CSS compiled to static assets on GitHub Pages.
-- **Tuning Engine:** Pure client-side calculation—zero backend dependencies, and no infrastructure metadata ever leaves your browser.
+- **Frontend:** Migrated from HTML + Bootstrap to HTML + Tailwind CSS, with synchronized interface styles consolidated in a single `.css` file.
+- **Templating & Build:** Compiled with Jinja to minimize the deployed bundle for faster load times and better runtime performance.
 - **Output:** Ready-to-copy `postgresql.conf` blocks paired with parameter-by-parameter rationale.
 
 ## My Contribution
 
-- Designed the deterministic rule engine mapping hardware constraints and workload profiles to PostgreSQL memory, checkpoint, and concurrency parameters.
-- Built the responsive interface with instant parameter recalculation and live configuration preview.
-- Configured automated static deployment on GitHub Pages.
+- **Framework Migration:** Migrated the codebase from HTML + Bootstrap to HTML + Tailwind CSS for cleaner utility-based styling and reduced overhead.
+- **CSS Optimization:** Designed and optimized the interface by synchronizing styles within a unified `.css` file to eliminate redundant rules and maintain visual consistency.
+- **Deployment Minimization:** Leveraged Jinja templating to minimize the deployed files, achieving faster page loads and improved overall performance.

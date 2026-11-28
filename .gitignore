@@ -57,3 +57,6 @@ skills/
 .github/copilot/
 .agents/
 AGENTS.md
+# CV
+*.tex
+*.pdf

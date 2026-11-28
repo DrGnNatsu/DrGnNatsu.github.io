@@ -1,0 +1,21 @@
+---
+title: 'Multi-Scale Optical Flow Estimation'
+description: 'Engineered a multi-scale optical flow estimation framework combining dual-pyramid feature fusion with global motion reasoning at the coarsest resolution.'
+status: 'in-progress'
+featured: true
+category: 'ai-ml'
+tags: ['In Progress', 'Development Phase', 'Computer Vision', 'Optical Flow', 'Deep Learning']
+tech: ['PyTorch', 'ViT', 'FPN', 'Laplacian Pyramid']
+date: 2026-10-01
+---
+
+## Overview
+
+A multi-scale optical flow estimation framework combining dual-pyramid feature fusion with global motion reasoning at the coarsest resolution. Currently in active development, focusing on balancing global spatial reasoning with sharp motion boundary reconstruction and low inference latency.
+
+## Key Engineering & Research Contributions
+
+- **Coarsest-Level Vision Transformer:** Integrated a Vision Transformer (ViT) exclusively at the coarsest pyramid level, capturing long-range spatial dependencies while preventing quadratic computational bottlenecks.
+- **High-Frequency Information Refinement:** Applied Laplacian Pyramid responses to reconstruct fine boundary details lost during upsampling, significantly sharpening motion boundaries.
+- **SOTA Benchmark Performance:** Reduced overall Endpoint Error (EPE) by **4%** and occlusion-specific EPE by **10%** relative to DPFlow (2025 SOTA) with zero added training overhead.
+- **Latency Optimization:** Delivered an inference latency of **160 ms**, outperforming the 2026 SOTA model (WAFT) by **25%**.

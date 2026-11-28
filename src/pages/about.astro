@@ -60,35 +60,46 @@ const hasResumePdf = Object.keys(resumeAssets).length > 0
             Experience
           </h2>
 
-          <ol class='mt-6 space-y-6 border-l border-hairline pl-6'>
+          <ol class='mt-6 space-y-6 border-l border-hairline-strong pl-6'>
             {experience.map(item => (
               <li class='relative'>
                 <span
                   class='absolute -left-[29px] top-1.5 h-2.5 w-2.5 rounded-full border-2 border-accent bg-background'
                   aria-hidden='true'
                 />
-                <div class='rounded-xl border border-hairline bg-surface p-5'>
+                <div class='rounded-xl border border-hairline-strong/60 bg-surface p-5 shadow-xs'>
                   <div class='flex flex-wrap items-baseline justify-between gap-2'>
                     <h3 class='text-base font-bold text-primary'>
                       {item.role}
                     </h3>
-                    <span class='font-mono text-xs text-accent tabular-nums'>
+                    <span class='font-mono text-xs font-medium text-accent tabular-nums'>
                       {item.period}
                     </span>
                   </div>
-                  <p class='mt-0.5 text-sm font-medium text-secondary'>
+                  <p class='mt-0.5 text-sm font-medium text-body/80'>
                     {item.company}
                   </p>
-                  <ul class='mt-3 space-y-1.5 text-sm text-secondary'>
-                    {item.highlights.map(highlight => (
-                      <li class='flex items-start gap-2'>
-                        <span
-                          class='mt-2 h-1 w-1 shrink-0 rounded-full bg-secondary'
-                          aria-hidden='true'
-                        />
-                        <span>{highlight}</span>
-                      </li>
-                    ))}
+                  <ul class='mt-3.5 space-y-2 text-sm leading-relaxed text-body'>
+                    {item.highlights.map(highlight => {
+                      const colonIndex = highlight.indexOf(':')
+                      const hasLabel = colonIndex > 0 && colonIndex < 40
+                      const label = hasLabel ? highlight.slice(0, colonIndex + 1) : ''
+                      const rest = hasLabel ? highlight.slice(colonIndex + 1) : highlight
+                      return (
+                        <li class='flex items-start gap-2.5'>
+                          <span
+                            class='mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-accent'
+                            aria-hidden='true'
+                          />
+                          <span>
+                            {hasLabel && (
+                              <strong class='font-semibold text-primary'>{label}</strong>
+                            )}
+                            {rest}
+                          </span>
+                        </li>
+                      )
+                    })}
                   </ul>
                 </div>
               </li>
@@ -101,21 +112,54 @@ const hasResumePdf = Object.keys(resumeAssets).length > 0
             Education
           </h2>
 
-          <ol class='mt-6 space-y-4 border-l border-hairline pl-6'>
+          <ol class='mt-6 space-y-4 border-l border-hairline-strong pl-6'>
             {education.map(edu => (
               <li class='relative'>
                 <span
                   class='absolute -left-[29px] top-1.5 h-2.5 w-2.5 rounded-full border-2 border-accent bg-background'
                   aria-hidden='true'
                 />
-                <div class='rounded-xl border border-hairline bg-surface p-5'>
-                  <span class='font-mono text-xs text-accent tabular-nums'>
-                    {edu.period}
-                  </span>
-                  <h3 class='mt-1 text-base font-bold text-primary'>
+                <div class='rounded-xl border border-hairline-strong/60 bg-surface p-5 shadow-xs'>
+                  <div class='flex flex-wrap items-baseline justify-between gap-2'>
+                    <span class='font-mono text-xs font-medium text-accent tabular-nums'>
+                      {edu.period}
+                    </span>
+                    {edu.gpa && (
+                      <span class='rounded-md border border-hairline bg-surface-elevated px-2 py-0.5 font-mono text-xs font-medium text-primary'>
+                        {edu.gpa}
+                      </span>
+                    )}
+                  </div>
+                  <h3 class='mt-1.5 text-base font-bold text-primary'>
                     {edu.degree}
                   </h3>
-                  <p class='mt-1 text-sm text-secondary'>{edu.institution}</p>
+                  <p class='mt-1 text-sm font-medium text-body/80'>
+                    {edu.institution}
+                  </p>
+                  {edu.highlights && edu.highlights.length > 0 && (
+                    <ul class='mt-3.5 space-y-2 text-sm leading-relaxed text-body'>
+                      {edu.highlights.map(highlight => {
+                        const colonIndex = highlight.indexOf(':')
+                        const hasLabel = colonIndex > 0 && colonIndex < 30
+                        const label = hasLabel ? highlight.slice(0, colonIndex + 1) : ''
+                        const rest = hasLabel ? highlight.slice(colonIndex + 1) : highlight
+                        return (
+                          <li class='flex items-start gap-2.5'>
+                            <span
+                              class='mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-accent'
+                              aria-hidden='true'
+                            />
+                            <span>
+                              {hasLabel && (
+                                <strong class='font-semibold text-primary'>{label}</strong>
+                              )}
+                              {rest}
+                            </span>
+                          </li>
+                        )
+                      })}
+                    </ul>
+                  )}
                 </div>
               </li>
             ))}
@@ -134,7 +178,7 @@ const hasResumePdf = Object.keys(resumeAssets).length > 0
         applications, and infrastructure.
       </p>
 
-      <div class='mt-6 grid gap-6 md:grid-cols-3'>
+      <div class='mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-3'>
         {skills.map(category => (
           <div class='rounded-xl border border-hairline bg-surface p-6'>
             <h3 class='text-base font-bold text-primary'>{category.name}</h3>

@@ -55,7 +55,17 @@ const imgHeight = image === '/pgtuner.png' ? 1538 : 900
         <span class='font-mono text-xs font-medium text-accent'>
           {categoryLabel(category)}
         </span>
-        <span class='rounded-full border border-hairline bg-surface-elevated px-2.5 py-0.5 font-mono text-[11px] text-secondary'>
+        <span
+          class:list={[
+            'inline-flex items-center gap-1.5 rounded-full border px-2.5 py-0.5 font-mono text-[11px]',
+            status === 'in-progress'
+              ? 'border-amber-500/30 bg-amber-500/10 font-medium text-amber-700 dark:text-amber-300'
+              : 'border-hairline bg-surface-elevated text-secondary',
+          ]}
+        >
+          {status === 'in-progress' && (
+            <span class='h-1.5 w-1.5 rounded-full bg-amber-500' aria-hidden='true' />
+          )}
           {statusLabel(status)}
         </span>
       </div>
