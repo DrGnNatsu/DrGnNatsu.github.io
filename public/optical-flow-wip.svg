@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1600" y2="900" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#090d16"/>
+      <stop offset="100%" stop-color="#111827"/>
+    </linearGradient>
+    <linearGradient id="accentGlow" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#3b82f6" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="#f59e0b" stop-opacity="0.14"/>
+    </linearGradient>
+    <pattern id="grid" width="48" height="48" patternUnits="userSpaceOnUse">
+      <path d="M 48 0 L 0 0 0 48" stroke="#94a3b8" stroke-opacity="0.08" stroke-width="1"/>
+    </pattern>
+  </defs>
+
+  <rect width="1600" height="900" fill="url(#bg)"/>
+  <rect width="1600" height="900" fill="url(#grid)"/>
+
+  <!-- Ambient glow -->
+  <ellipse cx="800" cy="450" rx="520" ry="260" fill="url(#accentGlow)"/>
+
+  <!-- Multi-scale Feature Pyramid levels -->
+  <g transform="translate(170, 210)">
+    <!-- Level 1 (Fine / High-Res) -->
+    <rect x="0" y="0" width="260" height="460" rx="14" fill="#161f30" stroke="#3b82f6" stroke-opacity="0.45" stroke-width="2"/>
+    <text x="24" y="38" fill="#94a3b8" font-family="ui-monospace, Menlo, monospace" font-size="16" font-weight="600">L1 · LAPLACIAN REFINE</text>
+    <!-- Flow vector arrows -->
+    <g stroke="#3b82f6" stroke-width="2.5" stroke-linecap="round">
+      <line x1="44" y1="100" x2="112" y2="84"/><polyline points="100,79 112,84 104,95"/>
+      <line x1="140" y1="130" x2="212" y2="110"/><polyline points="200,105 212,110 204,121"/>
+      <line x1="52" y1="210" x2="128" y2="196"/><polyline points="116,190 128,196 118,207"/>
+      <line x1="136" y1="265" x2="210" y2="250"/><polyline points="198,244 210,250 201,261"/>
+      <line x1="48" y1="350" x2="120" y2="334"/><polyline points="108,328 120,334 111,345"/>
+      <line x1="140" y1="395" x2="216" y2="378"/><polyline points="204,372 216,378 207,389"/>
+    </g>
+
+    <!-- Connector 1 -> 2 -->
+    <path d="M 272 230 L 348 230" stroke="#60a5fa" stroke-width="2" stroke-dasharray="6 6"/>
+
+    <!-- Level 2 (Dual Pyramid Fusion) -->
+    <rect x="360" y="70" width="240" height="320" rx="14" fill="#161f30" stroke="#3b82f6" stroke-opacity="0.55" stroke-width="2"/>
+    <text x="384" y="108" fill="#94a3b8" font-family="ui-monospace, Menlo, monospace" font-size="16" font-weight="600">L2 · DUAL-PYRAMID</text>
+    <rect x="392" y="140" width="176" height="90" rx="10" fill="#0f172a" stroke="#3b82f6" stroke-opacity="0.35"/>
+    <text x="480" y="191" text-anchor="middle" fill="#e2e8f0" font-family="ui-monospace, Menlo, monospace" font-size="16">FPN Feature Fusion</text>
+    <rect x="392" y="254" width="176" height="90" rx="10" fill="#0f172a" stroke="#f59e0b" stroke-opacity="0.4"/>
+    <text x="480" y="305" text-anchor="middle" fill="#fcd34d" font-family="ui-monospace, Menlo, monospace" font-size="16">160 ms · -4% EPE</text>
+
+    <!-- Connector 2 -> 3 -->
+    <path d="M 612 230 L 688 230" stroke="#60a5fa" stroke-width="2" stroke-dasharray="6 6"/>
+
+    <!-- Level 3 (Coarsest ViT) -->
+    <rect x="700" y="130" width="230" height="200" rx="14" fill="#161f30" stroke="#f59e0b" stroke-opacity="0.6" stroke-width="2"/>
+    <text x="724" y="168" fill="#fcd34d" font-family="ui-monospace, Menlo, monospace" font-size="16" font-weight="600">L3 · COARSEST ViT</text>
+    <!-- Token grid -->
+    <g transform="translate(730, 192)" fill="#3b82f6" fill-opacity="0.25" stroke="#60a5fa" stroke-opacity="0.5">
+      <rect x="0" y="0" width="38" height="38" rx="6"/>
+      <rect x="44" y="0" width="38" height="38" rx="6"/>
+      <rect x="88" y="0" width="38" height="38" rx="6"/>
+      <rect x="132" y="0" width="38" height="38" rx="6"/>
+      <rect x="0" y="46" width="38" height="38" rx="6"/>
+      <rect x="44" y="46" width="38" height="38" rx="6" fill="#f59e0b" fill-opacity="0.3" stroke="#f59e0b"/>
+      <rect x="88" y="46" width="38" height="38" rx="6"/>
+      <rect x="132" y="46" width="38" height="38" rx="6"/>
+    </g>
+
+    <!-- Connector 3 -> Output -->
+    <path d="M 942 230 L 1018 230" stroke="#f59e0b" stroke-width="2" stroke-dasharray="6 6"/>
+
+    <!-- Output Block -->
+    <rect x="1030" y="110" width="230" height="240" rx="14" fill="#111827" stroke="#f59e0b" stroke-opacity="0.7" stroke-width="2"/>
+    <circle cx="1062" cy="148" r="6" fill="#f59e0b"/>
+    <text x="1078" y="154" fill="#fcd34d" font-family="ui-monospace, Menlo, monospace" font-size="15" font-weight="700">IN DEVELOPMENT</text>
+    <text x="1056" y="206" fill="#f8fafc" font-family="ui-sans-serif, system-ui, sans-serif" font-size="22" font-weight="700">Optical Flow</text>
+    <text x="1056" y="238" fill="#f8fafc" font-family="ui-sans-serif, system-ui, sans-serif" font-size="22" font-weight="700">Estimation</text>
+    <text x="1056" y="286" fill="#94a3b8" font-family="ui-monospace, Menlo, monospace" font-size="15">-10% Occlusion EPE</text>
+    <text x="1056" y="314" fill="#94a3b8" font-family="ui-monospace, Menlo, monospace" font-size="15">25% faster vs WAFT</text>
+  </g>
+</svg>

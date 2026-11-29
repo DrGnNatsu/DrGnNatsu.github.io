@@ -31,6 +31,50 @@ const computedReadingTime = estimateReadingTime(post.body, readingTime)
   description={description}
   ogType='article'
 >
+  <!-- Floating circular reading progress indicator -->
+  <button
+    id='reading-progress-circle'
+    type='button'
+    aria-label='Reading progress: 0%. Scroll to top'
+    title='Back to top'
+    class='group fixed bottom-5 left-4 z-40 flex h-14 w-14 cursor-pointer items-center justify-center rounded-full border border-hairline-strong bg-surface/95 shadow-lg backdrop-blur-md transition-transform duration-200 hover:scale-105 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent xl:top-1/4 xl:bottom-auto xl:left-6'
+  >
+    <svg
+      class='h-full w-full -rotate-90'
+      viewBox='0 0 56 56'
+      aria-hidden='true'
+    >
+      <circle
+        cx='28'
+        cy='28'
+        r='23'
+        fill='none'
+        stroke='currentColor'
+        stroke-width='3.5'
+        class='text-hairline'
+      />
+      <circle
+        id='reading-progress-ring'
+        cx='28'
+        cy='28'
+        r='23'
+        fill='none'
+        stroke='currentColor'
+        stroke-width='3.5'
+        stroke-linecap='round'
+        stroke-dasharray='144.513'
+        stroke-dashoffset='144.513'
+        class='text-accent transition-[stroke-dashoffset] duration-150 ease-out'
+      />
+    </svg>
+    <span
+      id='reading-progress-percent'
+      class='absolute font-mono text-[11px] font-bold text-primary tabular-nums'
+    >
+      0%
+    </span>
+  </button>
+
   <article class='mx-auto max-w-6xl px-4 py-12 sm:px-6 sm:py-16 lg:px-8'>
     <nav aria-label='Breadcrumb'>
       <a
@@ -78,7 +122,10 @@ const computedReadingTime = estimateReadingTime(post.body, readingTime)
         <TableOfContents headings={headings} />
       </div>
 
-      <div class='prose-editorial lg:col-span-8 lg:order-1'>
+      <div
+        id='article-content'
+        class='prose-editorial lg:col-span-8 lg:order-1'
+      >
         <Content />
       </div>
     </div>
@@ -149,3 +196,83 @@ const computedReadingTime = estimateReadingTime(post.body, readingTime)
     </footer>
   </article>
 </BaseLayout>
+
+<script>
+  let readingProgressAbort: AbortController | null = null
+
+  function initReadingProgress() {
+    readingProgressAbort?.abort()
+    readingProgressAbort = new AbortController()
+    const { signal } = readingProgressAbort
+
+    const contentEl = document.getElementById('article-content')
+    const circleBtn = document.getElementById('reading-progress-circle')
+    const ringEl = document.getElementById(
+      'reading-progress-ring'
+    ) as SVGCircleElement | null
+    const percentEl = document.getElementById('reading-progress-percent')
+
+    if (!contentEl || !percentEl || !ringEl) return
+
+    const circumference = 2 * Math.PI * 23
+    let ticking = false
+
+    function updateProgress() {
+      ticking = false
+      if (!contentEl || !percentEl || !ringEl) return
+
+      const rect = contentEl.getBoundingClientRect()
+      const articleBottom = rect.top + window.scrollY + contentEl.offsetHeight
+      const maxDocScroll = Math.max(
+        1,
+        document.documentElement.scrollHeight - window.innerHeight
+      )
+      const end = Math.max(
+        1,
+        Math.min(maxDocScroll, articleBottom - window.innerHeight * 0.5)
+      )
+
+      let percent = Math.round((window.scrollY / end) * 100)
+      if (window.scrollY <= 0) {
+        percent = 0
+      } else if (window.scrollY >= maxDocScroll - 4) {
+        percent = 100
+      }
+      percent = Math.min(100, Math.max(0, percent))
+
+      ringEl.style.strokeDashoffset = String(
+        circumference * (1 - percent / 100)
+      )
+      percentEl.textContent = `${percent}%`
+      if (circleBtn) {
+        circleBtn.setAttribute(
+          'aria-label',
+          `Reading progress: ${percent}%. Click to scroll to top`
+        )
+      }
+    }
+
+    function onScroll() {
+      if (!ticking) {
+        ticking = true
+        window.requestAnimationFrame(updateProgress)
+      }
+    }
+
+    if (circleBtn) {
+      circleBtn.addEventListener(
+        'click',
+        () => {
+          window.scrollTo({ top: 0, behavior: 'smooth' })
+        },
+        { signal }
+      )
+    }
+
+    window.addEventListener('scroll', onScroll, { passive: true, signal })
+    window.addEventListener('resize', onScroll, { passive: true, signal })
+    updateProgress()
+  }
+
+  document.addEventListener('astro:page-load', initReadingProgress)
+</script>

@@ -27,6 +27,7 @@ export function estimateReadingTime(body?: string, explicit?: string): string {
 const CATEGORY_LABELS: Record<string, string> = {
   'ai-ml': 'AI & ML',
   'full-stack': 'Full-Stack',
+  'front-end': 'Front-End',
   devops: 'DevOps',
   data: 'Data & Databases',
   other: 'Other',
@@ -39,7 +40,7 @@ export function categoryLabel(category: string): string {
 const STATUS_LABELS: Record<string, string> = {
   concept: 'Concept',
   'in-progress': 'In Progress',
-  completed: 'Shipped',
+  completed: 'Done',
   archived: 'Archived',
 }
 

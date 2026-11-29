@@ -8,69 +8,43 @@ export type ServiceTier = {
 
 export const services: ServiceTier[] = [
   {
-    id: 'llm-integration',
-    name: 'LLM Integration & RAG',
+    id: 'computer-vision',
+    name: 'Computer Vision Engineering',
     description:
-      'Production-grade retrieval-augmented generation pipelines, agent orchestration, and LLM-powered features integrated into your existing stack.',
+      'Designing and optimizing end-to-end visual perception systems—from multi-scale feature extraction and motion estimation to real-time detection and inference acceleration.',
     features: [
-      'RAG pipelines with vector stores',
-      'Prompt engineering & evaluation',
-      'Agent orchestration (LangChain / LlamaIndex)',
-      'Guardrails, caching, and cost optimization',
+      'PyTorch & OpenCV vision model pipelines',
+      'Real-time object detection & spatial rule engines',
+      'Inference latency & accuracy optimization',
+      'Quantization, pruning, and model compression for edge deployment',
     ],
-    idealFor: 'Teams adding AI features to existing products',
+    idealFor: 'Teams building real-time vision and video analytics products',
   },
   {
-    id: 'fine-tuning',
-    name: 'Model Fine-Tuning & Deployment',
+    id: 'ml-engineer',
+    name: 'ML/AI Engineering',
     description:
-      'Fine-tune open-weight models for your domain and deploy them with reliable inference endpoints and monitoring.',
+      'Developing, training, and rigorously benchmarking machine learning models, reinforcement learning policies, and numerical simulation workflows with automated validation.',
     features: [
-      'Supervised fine-tuning (LoRA / QLoRA)',
-      'Dataset curation & preprocessing',
-      'Inference API deployment (vLLM / TGI)',
-      'Model evaluation & benchmarking',
+      'Model training, convergence & policy optimization',
+      'Quantitative evaluation & benchmarking suites',
+      'Automated regression & stress-testing harnesses',
+      'Numerical simulation & data analysis (NumPy, Scikit-learn)',
     ],
-    idealFor: 'Companies needing domain-specific models',
+    idealFor: 'R&D teams needing reliable model evaluation and reproducibility',
   },
   {
-    id: 'mlops',
-    name: 'MLOps & Data Pipelines',
+    id: 'ai-engineer',
+    name: 'AI Engineering & Systems',
     description:
-      'End-to-end ML infrastructure: training pipelines, experiment tracking, model serving, and observability.',
+      'Translating research algorithms into production-ready software—bridging Python ML pipelines, robotics middleware, and scalable backend microservices.',
     features: [
-      'CI/CD for ML models',
-      'Feature stores & data validation',
-      'Model monitoring & drift detection',
-      'Kubernetes / cloud deployment',
+      'FastAPI & Spring Boot RESTful microservices',
+      'ROS 2 autonomous systems & simulation integration',
+      'PostgreSQL data modeling & role-based access control',
+      'Dockerized deployments & automated API testing',
     ],
-    idealFor: 'ML teams scaling to production',
-  },
-  {
-    id: 'ai-agents',
-    name: 'AI Agents & Automation',
-    description:
-      'Custom AI agents that automate workflows, browse the web, call APIs, and execute multi-step tasks autonomously.',
-    features: [
-      'Tool-use agents (browser, code, API)',
-      'Multi-agent orchestration',
-      'Human-in-the-loop workflows',
-      'Safety & rate limiting',
-    ],
-    idealFor: 'Operations-heavy teams',
-  },
-  {
-    id: 'fullstack-ai',
-    name: 'Full-Stack Web + AI',
-    description:
-      'End-to-end web applications with AI features baked in — from frontend to database to model integration.',
-    features: [
-      'React / Astro frontends',
-      'Node / Python backends',
-      'PostgreSQL & vector databases',
-      'AI feature integration',
-    ],
-    idealFor: 'Startups building AI-native products',
+    idealFor: 'Engineering teams shipping AI capabilities into production',
   },
 ]
 

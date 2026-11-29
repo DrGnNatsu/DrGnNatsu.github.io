@@ -15,7 +15,7 @@ const projects = defineCollection({
       .default('completed'),
     featured: z.boolean().default(false),
     category: z
-      .enum(['ai-ml', 'full-stack', 'devops', 'data', 'other'])
+      .enum(['ai-ml', 'full-stack', 'front-end', 'devops', 'data', 'other'])
       .default('other'),
     tags: z.array(z.string()).default([]),
     tech: z.array(z.string()).default([]),

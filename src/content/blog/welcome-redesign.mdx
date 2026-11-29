@@ -1,10 +1,10 @@
 ---
 title: 'Welcome to the Redesign'
-description: 'Notes on rebuilding this site with Astro, Tailwind CSS design tokens, and a focus on AI engineering.'
-tags: ['meta', 'astro', 'architecture']
+description: 'Notes on rebuilding this site with Astro, Tailwind CSS design tokens, and a focus on Computer Vision, ML Engineering, and production AI systems.'
+tags: ['meta', 'astro', 'architecture', 'ai-engineering']
 published: true
-date: 2024-01-01
-readingTime: '2 min read'
+date: 2026-11-29
+readingTime: '3 min read'
 ---
 
 This site has been rebuilt from scratch with **Astro**, **Tailwind CSS**, and **TypeScript**—compiled to static output and hosted on GitHub Pages.
@@ -13,9 +13,28 @@ This site has been rebuilt from scratch with **Astro**, **Tailwind CSS**, and **
 
 The site is structured around three complementary purposes:
 
-1. **Engineering career & recruiter portfolio** — Highlight flagship full-stack and AI/ML systems, technical depth, timeline, and resume access.
-2. **Active technical blog** — Publish architecture deep-dives, LLM engineering notes, and performance findings in Markdown and MDX.
-3. **Freelance & consulting showcase** — Present clear service offerings, engagement workflow, and a zero-friction inquiry path.
+1. **Engineering & research portfolio** — Present real-world work across computer vision, reinforcement learning, and backend microservices alongside my academic and research timeline.
+2. **Active technical blog** — Share engineering notes, model benchmarking insights, and system design write-ups in Markdown and MDX, complete with a floating circular reading-progress tracker.
+3. **Collaboration & services** — Outline core capabilities in Computer Vision, ML Engineering, and AI Engineering & Systems with a direct, accessible inquiry workflow.
+
+## How We Redesigned & Iterated
+
+Rather than shipping a static template and calling it done, the redesign evolved through focused passes:
+
+1. **Ground Everything in Real Data:** Replaced placeholder bio, timeline, skills, and services with verified details from my CV—aligning the Home, About, Services, and Contact pages around Computer Vision, ML Engineering, and AI Engineering & Systems.
+2. **Fix Visual Contrast & Readability:** Audited the Experience and Education cards where secondary gray text blended into the dark surface. Introduced a dedicated `--text-body` token (`#1e293b` in light mode, `#e2e8f0` in dark mode) paired with accent bullet markers and bolded lead-in labels to exceed WCAG AAA body contrast.
+3. **Streamline Project Discovery:**
+   - Added a custom SVG architecture blueprint for in-development work (**Multi-Scale Optical Flow Estimation**) alongside real screenshots and video demos (**Vehicle Fault Detection System**, **PGTuner**).
+   - Made entire project cards clickable via a stretched-link CTA while keeping external `Live Demo` and `GitHub` links independently accessible.
+   - Standardized semantic status pills (`In Progress` in amber, `Done` in emerald green), added project counts per category, and condensed the tag filter bar into a single row with an expandable `+ N more` toggle.
+4. **Upgrade Interactive Controls:** Redesigned the Contact form's **Topic or Service** field from a plain `<select>` into an accessible, keyboard-friendly `radiogroup` of selectable cards synced with URL query parameters (`?service=`).
+5. **Refine the Reading Experience:** Iterated on the blog reading-progress tracker—moving from a top bar and bottom-right pill to a clean floating circular SVG progress ring positioned on the left at `1/4` viewport height, with smooth scroll-to-top support and View Transition cleanup.
+
+## What Was Built & Refined
+
+- **CV-Aligned Profile & Experience:** Updated the About page with my work as an AI Research Intern at EyeCode Tech (hyperbolic PPO policies in ROS 2) and Research Assistant at VSGS (CFD numerical simulation and automated validation harnesses), plus my B.S. in Computer Science at International University – VNU-HCMC.
+- **Projects Showcase:** Featured **Multi-Scale Optical Flow Estimation** (in active development with a custom architecture diagram), **Vehicle Fault Detection System** (custom spatial DSL, FastAPI RBAC, and live demo), and **PGTuner** (migrated from Bootstrap to Tailwind CSS with unified CSS and Jinja-minimized output).
+- **UI/UX & Accessibility Polish:** Introduced a high-contrast body text token for readable experience cards, full-card clickable CTAs with color-coded `In Progress` and `Done` status badges, single-row tag filtering with category counts, and an interactive **Topic or Service** selector on the Contact page.
 
 ## Architecture Snapshot
 
@@ -40,4 +59,4 @@ export const blog = defineCollection({
 
 ## What Comes Next
 
-Upcoming articles will cover production RAG evaluation, fine-tuning open-weight models with LoRA/QLoRA, vLLM serving tradeoffs, and PostgreSQL performance tuning.
+Upcoming articles will cover multi-scale optical flow estimation with Vision Transformers and Laplacian refinement, hyperbolic policy optimization for autonomous navigation in ROS 2, decoupling spatial rules with custom DSLs, and building automated validation harnesses for numerical simulations.

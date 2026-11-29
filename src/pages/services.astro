@@ -6,7 +6,7 @@ import BaseLayout from '../layouts/BaseLayout.astro'
 
 <BaseLayout
   title={`Services — ${profile.name}`}
-  description='Freelance and consulting offerings: LLM integration, RAG pipelines, fine-tuning, MLOps, AI agents, and full-stack web engineering.'
+  description='AI Engineering & consulting offerings: Computer Vision, ML Engineering, and production AI systems with PyTorch, ROS 2, and FastAPI.'
 >
   <div class='mx-auto max-w-6xl px-4 py-14 sm:px-6 sm:py-20 lg:px-8'>
     <!-- Header -->
@@ -29,14 +29,9 @@ import BaseLayout from '../layouts/BaseLayout.astro'
         Service Offerings
       </h2>
 
-      <div class='mt-6 grid gap-6 md:grid-cols-2 lg:grid-cols-3'>
-        {services.map((service, index) => (
-          <article
-            class:list={[
-              'flex flex-col justify-between rounded-xl border border-hairline bg-surface p-6',
-              index === 0 ? 'lg:col-span-2' : '',
-            ]}
-          >
+      <div class='mt-6 grid gap-6 md:grid-cols-3'>
+        {services.map(service => (
+          <article class='flex flex-col justify-between rounded-xl border border-hairline bg-surface p-6'>
             <div>
               <div class='flex items-center justify-between gap-2'>
                 <span class='font-mono text-xs text-accent'>{service.id}</span>

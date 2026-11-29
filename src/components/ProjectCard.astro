@@ -21,12 +21,14 @@ const {
 } = project.data
 const detailHref = `/projects/${project.id}`
 const isFeatured = variant === 'featured'
-const imgWidth = image === '/pgtuner.png' ? 3372 : 1600
-const imgHeight = image === '/pgtuner.png' ? 1538 : 900
+const imgWidth =
+  image === '/pgtuner.png' ? 3372 : image === '/camera_language.png' ? 2463 : 1600
+const imgHeight =
+  image === '/pgtuner.png' ? 1538 : image === '/camera_language.png' ? 1431 : 900
 ---
 
 <article
-  class='group flex h-full flex-col overflow-hidden rounded-xl border border-hairline bg-surface transition-[border-color] duration-200 hover:border-hairline-strong'
+  class='group relative flex h-full flex-col overflow-hidden rounded-xl border border-hairline bg-surface transition-all duration-200 hover:-translate-y-0.5 hover:border-hairline-strong hover:shadow-md'
   data-category={category}
   data-tags={[...project.data.tags, ...tech].join('|').toLowerCase()}
 >
@@ -60,11 +62,16 @@ const imgHeight = image === '/pgtuner.png' ? 1538 : 900
             'inline-flex items-center gap-1.5 rounded-full border px-2.5 py-0.5 font-mono text-[11px]',
             status === 'in-progress'
               ? 'border-amber-500/30 bg-amber-500/10 font-medium text-amber-700 dark:text-amber-300'
-              : 'border-hairline bg-surface-elevated text-secondary',
+              : status === 'completed'
+                ? 'border-emerald-500/30 bg-emerald-500/10 font-medium text-emerald-700 dark:text-emerald-300'
+                : 'border-hairline bg-surface-elevated text-secondary',
           ]}
         >
           {status === 'in-progress' && (
             <span class='h-1.5 w-1.5 rounded-full bg-amber-500' aria-hidden='true' />
+          )}
+          {status === 'completed' && (
+            <span class='h-1.5 w-1.5 rounded-full bg-emerald-500' aria-hidden='true' />
           )}
           {statusLabel(status)}
         </span>
@@ -76,7 +83,10 @@ const imgHeight = image === '/pgtuner.png' ? 1538 : 900
           isFeatured ? 'text-xl sm:text-2xl' : 'text-lg',
         ]}
       >
-        <a href={detailHref} class='transition-colors hover:text-accent'>
+        <a
+          href={detailHref}
+          class='transition-colors after:absolute after:inset-0 hover:text-accent'
+        >
           {title}
         </a>
       </h3>
@@ -95,13 +105,12 @@ const imgHeight = image === '/pgtuner.png' ? 1538 : 900
     </div>
 
     <div class='mt-6 flex flex-wrap items-center gap-4 border-t border-hairline pt-4 text-sm font-medium'>
-      <a
-        href={detailHref}
-        class='inline-flex items-center gap-1.5 text-accent transition-colors hover:text-accent-hover'
+      <span
+        class='inline-flex items-center gap-1.5 text-accent transition-colors group-hover:text-accent-hover'
       >
-        Read case study
+        View details
         <svg
-          class='h-3.5 w-3.5'
+          class='h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-0.5'
           fill='none'
           viewBox='0 0 24 24'
           stroke='currentColor'
@@ -114,14 +123,14 @@ const imgHeight = image === '/pgtuner.png' ? 1538 : 900
             d='M17 8l4 4m0 0l-4 4m4-4H3'
           />
         </svg>
-      </a>
+      </span>
 
       {liveUrl && (
         <a
           href={liveUrl}
           target='_blank'
           rel='noopener noreferrer'
-          class='text-secondary transition-colors hover:text-primary'
+          class='relative z-10 text-secondary transition-colors hover:text-primary'
         >
           Live Demo
         </a>
@@ -132,7 +141,7 @@ const imgHeight = image === '/pgtuner.png' ? 1538 : 900
           href={repoUrl}
           target='_blank'
           rel='noopener noreferrer'
-          class='text-secondary transition-colors hover:text-primary'
+          class='relative z-10 text-secondary transition-colors hover:text-primary'
         >
           GitHub
         </a>

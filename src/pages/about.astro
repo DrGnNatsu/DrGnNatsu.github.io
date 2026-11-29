@@ -64,7 +64,7 @@ const hasResumePdf = Object.keys(resumeAssets).length > 0
             {experience.map(item => (
               <li class='relative'>
                 <span
-                  class='absolute -left-[29px] top-1.5 h-2.5 w-2.5 rounded-full border-2 border-accent bg-background'
+                  class='absolute -left-7.25 top-1.5 h-2.5 w-2.5 rounded-full border-2 border-accent bg-background'
                   aria-hidden='true'
                 />
                 <div class='rounded-xl border border-hairline-strong/60 bg-surface p-5 shadow-xs'>
@@ -83,8 +83,12 @@ const hasResumePdf = Object.keys(resumeAssets).length > 0
                     {item.highlights.map(highlight => {
                       const colonIndex = highlight.indexOf(':')
                       const hasLabel = colonIndex > 0 && colonIndex < 40
-                      const label = hasLabel ? highlight.slice(0, colonIndex + 1) : ''
-                      const rest = hasLabel ? highlight.slice(colonIndex + 1) : highlight
+                      const label = hasLabel
+                        ? highlight.slice(0, colonIndex + 1)
+                        : ''
+                      const rest = hasLabel
+                        ? highlight.slice(colonIndex + 1)
+                        : highlight
                       return (
                         <li class='flex items-start gap-2.5'>
                           <span
@@ -93,7 +97,9 @@ const hasResumePdf = Object.keys(resumeAssets).length > 0
                           />
                           <span>
                             {hasLabel && (
-                              <strong class='font-semibold text-primary'>{label}</strong>
+                              <strong class='font-semibold text-primary'>
+                                {label}
+                              </strong>
                             )}
                             {rest}
                           </span>
@@ -116,7 +122,7 @@ const hasResumePdf = Object.keys(resumeAssets).length > 0
             {education.map(edu => (
               <li class='relative'>
                 <span
-                  class='absolute -left-[29px] top-1.5 h-2.5 w-2.5 rounded-full border-2 border-accent bg-background'
+                  class='absolute -left-7.25 top-1.5 h-2.5 w-2.5 rounded-full border-2 border-accent bg-background'
                   aria-hidden='true'
                 />
                 <div class='rounded-xl border border-hairline-strong/60 bg-surface p-5 shadow-xs'>
@@ -141,8 +147,12 @@ const hasResumePdf = Object.keys(resumeAssets).length > 0
                       {edu.highlights.map(highlight => {
                         const colonIndex = highlight.indexOf(':')
                         const hasLabel = colonIndex > 0 && colonIndex < 30
-                        const label = hasLabel ? highlight.slice(0, colonIndex + 1) : ''
-                        const rest = hasLabel ? highlight.slice(colonIndex + 1) : highlight
+                        const label = hasLabel
+                          ? highlight.slice(0, colonIndex + 1)
+                          : ''
+                        const rest = hasLabel
+                          ? highlight.slice(colonIndex + 1)
+                          : highlight
                         return (
                           <li class='flex items-start gap-2.5'>
                             <span
@@ -151,7 +161,9 @@ const hasResumePdf = Object.keys(resumeAssets).length > 0
                             />
                             <span>
                               {hasLabel && (
-                                <strong class='font-semibold text-primary'>{label}</strong>
+                                <strong class='font-semibold text-primary'>
+                                  {label}
+                                </strong>
                               )}
                               {rest}
                             </span>
@@ -228,7 +240,7 @@ const hasResumePdf = Object.keys(resumeAssets).length > 0
           <iframe
             src={profile.resume}
             title={`${profile.name} Resume PDF`}
-            class='h-[680px] w-full'
+            class='h-170 w-full'
           />
         </div>
       ) : (

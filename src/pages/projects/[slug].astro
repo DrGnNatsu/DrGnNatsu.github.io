@@ -30,8 +30,10 @@ const {
   date,
 } = project.data
 
-const imgWidth = image === '/pgtuner.png' ? 3372 : 1600
-const imgHeight = image === '/pgtuner.png' ? 1538 : 900
+const imgWidth =
+  image === '/pgtuner.png' ? 3372 : image === '/camera_language.png' ? 2463 : 1600
+const imgHeight =
+  image === '/pgtuner.png' ? 1538 : image === '/camera_language.png' ? 1431 : 900
 ---
 
 <BaseLayout
@@ -61,7 +63,22 @@ const imgHeight = image === '/pgtuner.png' ? 1538 : 900
         <span class='text-secondary' aria-hidden='true'>
           ·
         </span>
-        <span class='rounded-full border border-hairline bg-surface px-2.5 py-0.5 font-mono text-xs text-secondary'>
+        <span
+          class:list={[
+            'inline-flex items-center gap-1.5 rounded-full border px-2.5 py-0.5 font-mono text-xs',
+            status === 'in-progress'
+              ? 'border-amber-500/30 bg-amber-500/10 font-medium text-amber-700 dark:text-amber-300'
+              : status === 'completed'
+                ? 'border-emerald-500/30 bg-emerald-500/10 font-medium text-emerald-700 dark:text-emerald-300'
+                : 'border-hairline bg-surface text-secondary',
+          ]}
+        >
+          {status === 'in-progress' && (
+            <span class='h-1.5 w-1.5 rounded-full bg-amber-500' aria-hidden='true' />
+          )}
+          {status === 'completed' && (
+            <span class='h-1.5 w-1.5 rounded-full bg-emerald-500' aria-hidden='true' />
+          )}
           {statusLabel(status)}
         </span>
         {date && (
