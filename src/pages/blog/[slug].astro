@@ -1,0 +1,278 @@
+---
+import type { GetStaticPaths } from 'astro'
+import { getCollection, render } from 'astro:content'
+import TableOfContents from '../../components/TableOfContents.astro'
+import { profile } from '../../data/profile'
+import BaseLayout from '../../layouts/BaseLayout.astro'
+import { estimateReadingTime, formatDate } from '../../utils/format'
+
+export const getStaticPaths = (async () => {
+  const posts = (
+    await getCollection('blog', ({ data }) => data.published)
+  ).sort((a, b) => b.data.date.getTime() - a.data.date.getTime())
+  return posts.map((post, index) => ({
+    params: { slug: post.id },
+    props: {
+      post,
+      newerPost: index > 0 ? posts[index - 1] : undefined,
+      olderPost: index < posts.length - 1 ? posts[index + 1] : undefined,
+    },
+  }))
+}) satisfies GetStaticPaths
+
+const { post, newerPost, olderPost } = Astro.props
+const { Content, headings } = await render(post)
+const { title, description, tags, date, readingTime } = post.data
+const computedReadingTime = estimateReadingTime(post.body, readingTime)
+---
+
+<BaseLayout
+  title={`${title} — ${profile.name}`}
+  description={description}
+  ogType='article'
+>
+  <!-- Floating circular reading progress indicator -->
+  <button
+    id='reading-progress-circle'
+    type='button'
+    aria-label='Reading progress: 0%. Scroll to top'
+    title='Back to top'
+    class='group fixed bottom-5 left-4 z-40 flex h-14 w-14 cursor-pointer items-center justify-center rounded-full border border-hairline-strong bg-surface/95 shadow-lg backdrop-blur-md transition-transform duration-200 hover:scale-105 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent xl:top-1/4 xl:bottom-auto xl:left-6'
+  >
+    <svg
+      class='h-full w-full -rotate-90'
+      viewBox='0 0 56 56'
+      aria-hidden='true'
+    >
+      <circle
+        cx='28'
+        cy='28'
+        r='23'
+        fill='none'
+        stroke='currentColor'
+        stroke-width='3.5'
+        class='text-hairline'
+      />
+      <circle
+        id='reading-progress-ring'
+        cx='28'
+        cy='28'
+        r='23'
+        fill='none'
+        stroke='currentColor'
+        stroke-width='3.5'
+        stroke-linecap='round'
+        stroke-dasharray='144.513'
+        stroke-dashoffset='144.513'
+        class='text-accent transition-[stroke-dashoffset] duration-150 ease-out'
+      />
+    </svg>
+    <span
+      id='reading-progress-percent'
+      class='absolute font-mono text-[11px] font-bold text-primary tabular-nums'
+    >
+      0%
+    </span>
+  </button>
+
+  <article class='mx-auto max-w-6xl px-4 py-12 sm:px-6 sm:py-16 lg:px-8'>
+    <nav aria-label='Breadcrumb'>
+      <a
+        href='/blog'
+        class='inline-flex items-center gap-1.5 text-sm font-medium text-secondary transition-colors hover:text-accent'
+      >
+        <span aria-hidden='true'>←</span>
+        <span>All Articles</span>
+      </a>
+    </nav>
+
+    <header class='mt-6 border-b border-hairline pb-10'>
+      <div class='flex flex-wrap items-center gap-x-3 gap-y-1 font-mono text-xs text-secondary tabular-nums'>
+        <time datetime={date.toISOString()}>{formatDate(date)}</time>
+        <span aria-hidden='true'>·</span>
+        <span>{computedReadingTime}</span>
+      </div>
+
+      <h1 class='mt-4 max-w-4xl text-3xl font-extrabold tracking-tight text-primary sm:text-4xl lg:text-[2.75rem] lg:leading-[1.12]'>
+        {title}
+      </h1>
+
+      <p class='mt-4 max-w-3xl text-base leading-relaxed text-secondary sm:text-lg'>
+        {description}
+      </p>
+
+      {tags.length > 0 && (
+        <ul class='mt-6 flex flex-wrap gap-2' aria-label='Article tags'>
+          {tags.map(tag => (
+            <li>
+              <a
+                href={`/blog?tag=${encodeURIComponent(tag.toLowerCase())}`}
+                class='rounded-md border border-hairline bg-surface px-2.5 py-1 font-mono text-xs text-secondary transition-colors hover:border-hairline-strong hover:text-accent'
+              >
+                #{tag}
+              </a>
+            </li>
+          ))}
+        </ul>
+      )}
+    </header>
+
+    <div class='mt-10 grid gap-10 lg:grid-cols-12'>
+      <div class='lg:col-span-4 lg:order-2'>
+        <TableOfContents headings={headings} />
+      </div>
+
+      <div
+        id='article-content'
+        class='prose-editorial lg:col-span-8 lg:order-1'
+      >
+        <Content />
+      </div>
+    </div>
+
+    <footer class='mt-14 border-t border-hairline pt-8'>
+      {(newerPost || olderPost) && (
+        <nav
+          aria-label='Article navigation'
+          class='mb-8 grid gap-4 sm:grid-cols-2'
+        >
+          <div>
+            {newerPost && (
+              <a
+                href={`/blog/${newerPost.id}`}
+                class='block rounded-xl border border-hairline bg-surface p-4 transition-colors hover:border-hairline-strong'
+              >
+                <span class='font-mono text-xs text-secondary'>
+                  ← Newer article
+                </span>
+                <p class='mt-1 font-semibold text-primary'>
+                  {newerPost.data.title}
+                </p>
+              </a>
+            )}
+          </div>
+          <div>
+            {olderPost && (
+              <a
+                href={`/blog/${olderPost.id}`}
+                class='block rounded-xl border border-hairline bg-surface p-4 text-right transition-colors hover:border-hairline-strong'
+              >
+                <span class='font-mono text-xs text-secondary'>
+                  Older article →
+                </span>
+                <p class='mt-1 font-semibold text-primary'>
+                  {olderPost.data.title}
+                </p>
+              </a>
+            )}
+          </div>
+        </nav>
+      )}
+
+      <div class='flex flex-col justify-between gap-4 rounded-xl border border-hairline bg-surface p-6 sm:flex-row sm:items-center'>
+        <div>
+          <p class='text-base font-bold text-primary'>
+            Have thoughts or want to collaborate?
+          </p>
+          <p class='mt-1 text-sm text-secondary'>
+            Reach out via email or connect on GitHub and LinkedIn.
+          </p>
+        </div>
+        <div class='flex flex-wrap gap-3'>
+          <a
+            href='/blog'
+            class='rounded-lg border border-hairline bg-surface-elevated px-4 py-2 text-sm font-semibold text-primary transition-colors hover:border-hairline-strong'
+          >
+            Back to Blog
+          </a>
+          <a
+            href='/contact'
+            class='rounded-lg bg-accent px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-accent-hover'
+          >
+            Contact Me
+          </a>
+        </div>
+      </div>
+    </footer>
+  </article>
+</BaseLayout>
+
+<script>
+  let readingProgressAbort: AbortController | null = null
+
+  function initReadingProgress() {
+    readingProgressAbort?.abort()
+    readingProgressAbort = new AbortController()
+    const { signal } = readingProgressAbort
+
+    const contentEl = document.getElementById('article-content')
+    const circleBtn = document.getElementById('reading-progress-circle')
+    const ringEl = document.getElementById(
+      'reading-progress-ring'
+    ) as SVGCircleElement | null
+    const percentEl = document.getElementById('reading-progress-percent')
+
+    if (!contentEl || !percentEl || !ringEl) return
+
+    const circumference = 2 * Math.PI * 23
+    let ticking = false
+
+    function updateProgress() {
+      ticking = false
+      if (!contentEl || !percentEl || !ringEl) return
+
+      const rect = contentEl.getBoundingClientRect()
+      const articleBottom = rect.top + window.scrollY + contentEl.offsetHeight
+      const maxDocScroll = Math.max(
+        1,
+        document.documentElement.scrollHeight - window.innerHeight
+      )
+      const end = Math.max(
+        1,
+        Math.min(maxDocScroll, articleBottom - window.innerHeight * 0.5)
+      )
+
+      let percent = Math.round((window.scrollY / end) * 100)
+      if (window.scrollY <= 0) {
+        percent = 0
+      } else if (window.scrollY >= maxDocScroll - 4) {
+        percent = 100
+      }
+      percent = Math.min(100, Math.max(0, percent))
+
+      ringEl.style.strokeDashoffset = String(
+        circumference * (1 - percent / 100)
+      )
+      percentEl.textContent = `${percent}%`
+      if (circleBtn) {
+        circleBtn.setAttribute(
+          'aria-label',
+          `Reading progress: ${percent}%. Click to scroll to top`
+        )
+      }
+    }
+
+    function onScroll() {
+      if (!ticking) {
+        ticking = true
+        window.requestAnimationFrame(updateProgress)
+      }
+    }
+
+    if (circleBtn) {
+      circleBtn.addEventListener(
+        'click',
+        () => {
+          window.scrollTo({ top: 0, behavior: 'smooth' })
+        },
+        { signal }
+      )
+    }
+
+    window.addEventListener('scroll', onScroll, { passive: true, signal })
+    window.addEventListener('resize', onScroll, { passive: true, signal })
+    updateProgress()
+  }
+
+  document.addEventListener('astro:page-load', initReadingProgress)
+</script>

@@ -1,0 +1,34 @@
+---
+title: 'PGTuner — PostgreSQL Configuration Tuner'
+description: 'A web-based PostgreSQL configuration tuning tool that analyzes workload patterns and recommends optimal postgresql.conf settings.'
+status: 'completed'
+featured: false
+category: 'front-end'
+tags: ['PostgreSQL', 'Database', 'Performance', 'Tailwind CSS', 'Jinja']
+tech: ['HTML', 'Tailwind CSS', 'CSS', 'Jinja', 'PostgreSQL']
+liveUrl: 'https://ichirutake.github.io/pgtuner/'
+repoUrl: 'https://github.com/IchiruTake/pgtuner'
+image: '/pgtuner.png'
+imageAlt: 'PGTuner interface showing workload parameters and generated postgresql.conf recommendations'
+date: 2024-01-01
+---
+
+## Problem
+
+PostgreSQL ships with conservative default configuration values designed to boot reliably on minimal hardware. Tuning `postgresql.conf` manually for production workloads requires deep knowledge of memory allocation, WAL behavior, query planner cost constants, and iterative benchmarking—time most engineering teams do not have during initial setup.
+
+## Solution
+
+PGTuner is a web-based tool that analyzes hardware specs and workload characteristics (total RAM, CPU cores, storage medium, connection count, and workload profile such as OLTP, OLAP, or mixed) to compute an optimized `postgresql.conf` tailored to your environment.
+
+## Architecture
+
+- **Frontend:** Migrated from HTML + Bootstrap to HTML + Tailwind CSS, with synchronized interface styles consolidated in a single `.css` file.
+- **Templating & Build:** Compiled with Jinja to minimize the deployed bundle for faster load times and better runtime performance.
+- **Output:** Ready-to-copy `postgresql.conf` blocks paired with parameter-by-parameter rationale.
+
+## My Contribution
+
+- **Framework Migration:** Migrated the codebase from HTML + Bootstrap to HTML + Tailwind CSS for cleaner utility-based styling and reduced overhead.
+- **CSS Optimization:** Designed and optimized the interface by synchronizing styles within a unified `.css` file to eliminate redundant rules and maintain visual consistency.
+- **Deployment Minimization:** Leveraged Jinja templating to minimize the deployed files, achieving faster page loads and improved overall performance.

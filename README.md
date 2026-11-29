@@ -1,61 +1,93 @@
-# Personal Portfolio Website
+# Pham Hoang Phuong — AI Engineer
 
-A modern, responsive portfolio website showcasing professional background, projects, and contact information.
+**Location:** Remote or Ho Chi Minh City, Vietnam  
+**Portfolio:** [drgnnatsu.github.io](https://drgnnatsu.github.io) · **GitHub:** [@DrGnNatsu](https://github.com/DrGnNatsu) · **LinkedIn:** [in/natsupham](https://www.linkedin.com/in/natsupham/) · **Email:** [phphuong.career@gmail.com](mailto:phphuong.career@gmail.com)
 
-## 🌐 Live Demo
-Visit the live site: https://drgnnatsu.github.io
+---
 
-## 🔎 Site Map
-- Home — hero, quick intro and theme toggle
-- About — biography, skills, and resume link
-- Projects — project cards with links, tech stack and screenshots
-- Timeline — interactive career / project timeline
-- Policy / Privacy — GDPR / privacy notice and cookie policy
-- Contact — contact form with validation and social links
-- Footer — copyright, credits and quick links
+## Summary
 
-## ✨ Features
-- Responsive design for all devices
-- Dark / Light theme toggle with saved preference
-- Interactive timeline with animations
-- Project showcase with modal/detail view
-- Form validation and client-side error handling
-- Google Maps integration on contact page
-- Smooth CSS transitions and accessibility improvements
-- Images optimized and lazy-loaded for performance
+AI Engineer with 1+ years of experience developing, optimizing, and deploying machine learning models and intelligent systems. Strong background spanning computer vision, autonomous agent policies, and backend services, with a proven track record in accelerating inference latency, cutting training convergence times, and building automated evaluation pipelines. Adept at translating research-driven algorithms into production-ready software, bridging algorithmic design with scalable systems using **PyTorch**, **ROS 2**, and **FastAPI** microservices.
 
-## 🛠️ Technologies Used
-- HTML5
-- CSS3 (custom properties, flexbox, grid)
-- JavaScript (Vanilla)
-- Google Maps API
+---
 
+## Technical Skills
 
-## 🚀 Getting Started
-1. Clone the repository:
-2. Open `index.html` in a browser, or serve locally:
-3. Edit files in the root or `assets/` folders and refresh the browser.
+| Category               | Technologies & Tools                                             |
+| :--------------------- | :--------------------------------------------------------------- |
+| **Languages**          | Python, TypeScript                                               |
+| **AI / ML Frameworks** | PyTorch, OpenCV, NumPy, Pandas, Scikit-learn                     |
+| **Agentic Systems**    | Coding Agents, Structured Outputs, Custom Agent Skills           |
+| **Robotics & Systems** | ROS 2, Linux, Docker, Git                                        |
+| **Backend & Web**      | FastAPI, Spring Boot, ReactJS, RESTful APIs, Postman, PostgreSQL |
 
-## 📁 Project Structure (example)
-- `index.html` — main entry
-- `assets/` — stylesheets
-- `JS/` — JavaScript files
-- `public/` — images and screenshots
-- `pages/` — additional HTML pages
-- `README.md` — this file
+---
 
-## ✅ Accessibility & Performance Notes
-- Use semantic HTML and ARIA where appropriate
-- Optimize images (use WebP / properly sized images)
-- Ensure focus styles and keyboard navigation work for interactive elements
+## Experience
 
-## 🧾 Credits
-- Author: DrGnNatsu — https://github.com/DrGnNatsu
-- Map integration: Google Maps Platform
-- Icons & fonts: use whichever open-source set you included (e.g., Font Awesome, Google Fonts) 
-- Icons: https://www.google.com/url?sa=i&url=https%3A%2F%2Fstock.adobe.com%2Fsearch%3Fk%3Ddragon%2Blogo&psig=AOvVaw13kLT7GjPeVpK3_C9E_3C1&ust=1761319427206000&source=images&cd=vfe&opi=89978449&ved=0CBUQjhxqFwoTCOjHhqjQupADFQAAAAAdAAAAABAE
-- Images: sourced from public/free providers (e.g., Unsplash) or created by the author
-- Inspiration and templates: community open-source projects and tutorials
+### AI Research Intern — EyeCode Tech · _Remote_
 
-## 📜 License
-This project is provided under the MIT License (if desired, add `LICENSE` file).
+**Oct 2026 – Present**
+
+- **Hyperbolic Policy Optimization:** Integrated hyperbolic manifold policies into autonomous navigation agents using **PPO** within **ROS 2** (ARENA framework), accelerating training convergence by **3x** compared to Euclidean-distance baselines.
+- **Benchmarking Suite Design:** Engineered a comprehensive evaluation framework from scratch for unstandardized tasks, establishing quantitative metric tracking for **success rate, navigation time, and memory overhead**.
+- **Dynamic Scenario Stress-Testing:** Formulated multi-variable simulation test suites modeling varying obstacle densities, pedestrian movement patterns, and scaled goal distances to validate policy robustness.
+
+### Research Assistant — Visual Systems and Computer Graphics (VSGS) · _Hybrid_
+
+**Jan 2026 – Present**
+
+- **Computational Fluid Dynamics (CFD):** Collaborated with lab researchers to co-develop core numerical simulation algorithms for dynamic fluid computation, modeling fluid flow interactions and boundary conditions.
+- **Human-in-the-Loop Verification:** Designed automated validation harnesses and test suites to evaluate numerical convergence and flow stability, specifically catching simulation anomalies, boundary condition failures, and edge cases.
+- **Tooling Improvement:** Engineered reproducible regression tests and automated validation scripts whenever algorithms or pipelines produced invalid outputs, preventing recurring defects across experimental iterations.
+
+---
+
+## Selected Projects
+
+### [Multi-Scale Optical Flow Estimation](https://drgnnatsu.github.io/projects/multi-scale-optical-flow/) _(In Progress)_
+
+`PyTorch` · `ViT` · `FPN` · `Laplacian Pyramid`
+
+Engineered a multi-scale optical flow estimation framework combining dual-pyramid feature fusion with global motion reasoning at the coarsest resolution.
+
+- **Coarsest-Level Vision Transformer:** Integrated a Vision Transformer (ViT) exclusively at the coarsest pyramid level, capturing long-range spatial dependencies while preventing quadratic computational bottlenecks.
+- **High-Frequency Information Refinement:** Applied Laplacian Pyramid responses to reconstruct fine boundary details lost during upsampling, significantly sharpening motion boundaries.
+- **SOTA Benchmark Performance:** Reduced overall Endpoint Error (EPE) by **4%** and occlusion-specific EPE by **10%** relative to DPFlow (2025 SOTA) with zero added training overhead.
+- **Latency Optimization:** Delivered an inference latency of **160 ms**, outperforming the 2026 SOTA model (WAFT) by **25%**.
+
+### [Vehicle Fault Detection System](https://github.com/DrGnNatsu/Vehicle_Fault_Detection) · [Demo](https://youtu.be/zC11Yu2PCm4)
+
+`FastAPI` · `React` · `DSL` · `PostgreSQL` · `Postman`
+
+Full-stack AI platform for real-time traffic monitoring, decoupling spatial logic from model inference via a custom Domain-Specific Language (DSL).
+
+- **Custom DSL Implementation:** Engineered a declarative DSL allowing operators to configure arbitrary detection zones and traffic violation rules dynamically without model retraining or code redeployment.
+- **Backend Architecture & RBAC:** Built high-throughput RESTful endpoints using **FastAPI** with granular Role-Based Access Control (Police, Administrator, Public access tiers).
+- **Automated API Testing:** Implemented automated Postman test suites to validate authentication, endpoint contracts, and role permissions, ensuring zero regression across deployments.
+
+### [PGTuner — PostgreSQL Configuration Tuner](https://github.com/IchiruTake/pgtuner) · [Live](https://ichirutake.github.io/pgtuner/)
+
+`HTML` · `Tailwind CSS` · `CSS` · `Jinja` · `PostgreSQL`
+
+Web-based PostgreSQL configuration tuning tool that analyzes hardware specs and workload patterns (OLTP, OLAP, mixed) to generate optimized `postgresql.conf` recommendations.
+
+---
+
+## Education
+
+### Bachelor of Science in Computer Science — International University – VNU-HCMC
+
+**Expected April 2027** · **GPA: 3.71 / 4.0**
+
+- **Teaching Assistant:** Mentored 100+ undergraduate students over 1 semester; designed OOP assignments and grading rubrics; facilitated Software Engineering review sessions covering SDLC methodologies, use-case modeling, and UML sequence diagrams.
+- **Honors:** Academic Merit Scholarship (Semesters 1 & 2, 2023–2024).
+- **Relevant Coursework:** Data Structures & Algorithms (`A+`), Artificial Intelligence (`A+`), Linear Algebra & Calculus (`A+`).
+
+---
+
+## Certifications
+
+- **Hardware Acceleration:** AMD ROCm Certified Associate, PyTorch on AMD
+- **Specializations:** Scalable AI Models & Transformer Architectures (DataCamp), MongoDB Data Modeling
+- **Languages:** English (IELTS 6.0)
