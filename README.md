@@ -13,19 +13,19 @@ AI Engineer with 1+ years of experience developing, optimizing, and deploying ma
 
 ## Technical Skills
 
-| Category | Technologies & Tools |
-| :--- | :--- |
-| **Languages** | Python, TypeScript |
-| **AI / ML Frameworks** | PyTorch, OpenCV, NumPy, Pandas, Scikit-learn |
-| **Agentic Systems** | Coding Agents, Structured Outputs, Custom Agent Skills |
-| **Robotics & Systems** | ROS 2, Linux, Docker, Git |
-| **Backend & Web** | FastAPI, Spring Boot, ReactJS, RESTful APIs, Postman, PostgreSQL |
+| Category               | Technologies & Tools                                             |
+| :--------------------- | :--------------------------------------------------------------- |
+| **Languages**          | Python, TypeScript                                               |
+| **AI / ML Frameworks** | PyTorch, OpenCV, NumPy, Pandas, Scikit-learn                     |
+| **Agentic Systems**    | Coding Agents, Structured Outputs, Custom Agent Skills           |
+| **Robotics & Systems** | ROS 2, Linux, Docker, Git                                        |
+| **Backend & Web**      | FastAPI, Spring Boot, ReactJS, RESTful APIs, Postman, PostgreSQL |
 
 ---
 
 ## Experience
 
-### AI Research Intern — EyeCode Tech · *Remote*
+### AI Research Intern — EyeCode Tech · _Remote_
 
 **Oct 2026 – Present**
 
@@ -33,7 +33,7 @@ AI Engineer with 1+ years of experience developing, optimizing, and deploying ma
 - **Benchmarking Suite Design:** Engineered a comprehensive evaluation framework from scratch for unstandardized tasks, establishing quantitative metric tracking for **success rate, navigation time, and memory overhead**.
 - **Dynamic Scenario Stress-Testing:** Formulated multi-variable simulation test suites modeling varying obstacle densities, pedestrian movement patterns, and scaled goal distances to validate policy robustness.
 
-### Research Assistant — Visual Systems and Computer Graphics (VSGS) · *Hybrid*
+### Research Assistant — Visual Systems and Computer Graphics (VSGS) · _Hybrid_
 
 **Jan 2026 – Present**
 
@@ -45,7 +45,7 @@ AI Engineer with 1+ years of experience developing, optimizing, and deploying ma
 
 ## Selected Projects
 
-### [Multi-Scale Optical Flow Estimation](https://drgnnatsu.github.io/projects/multi-scale-optical-flow/) *(In Progress)*
+### [Multi-Scale Optical Flow Estimation](https://drgnnatsu.github.io/projects/multi-scale-optical-flow/) _(In Progress)_
 
 `PyTorch` · `ViT` · `FPN` · `Laplacian Pyramid`
 
